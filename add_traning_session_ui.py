@@ -2,6 +2,7 @@ import streamlit as st
 
 import json_functions.json_functions_exercises as jf_exercises
 import json_functions.json_functions_sessions as jf_session
+import json_functions.json_functions_add_session_backup as jf_backup
 
 import navigation as nav
 from datetime import date
@@ -24,7 +25,8 @@ def select_exercise_type():
 
     with st.container(horizontal=True):
             st.button("Fill out selected exercises", on_click=nav.go_to_select_weight_and_reps, args=(exercises,new_exercises), disabled=not exercises)
-            st.button("Cancel", on_click=nav.go_to_home)
+            # canceling in the exercise selection clears existing temp data and then returns home
+            st.button("Cancel", on_click=cancel_submission)
 
     # if selected exercise, show currently selected
     if len(st.session_state.results) > 0:
@@ -51,12 +53,24 @@ def next_exercise(exercise, sets_data):
 
     '''handles what is done after weight and resps are filled out for an exercise'''
 
+    # add the new exercise data to results
     st.session_state.results.append(
         {
             "exercise_name" : exercise,
             "sets" : sets_data
         }
     )
+
+    # wrap the list in "st.session_state.results" into valid dict
+    # add session backup, will overwrite current backup with each new result
+    # also need to backup which current type of session is being added, and the date
+    backup_data = {"training_sessions": st.session_state.results, 
+                   "workout_type": st.session_state.workout_type,
+                   "selected_date": st.session_state.selected_date
+                   }
+    
+    jf_backup.add_temp_data(backup_data)
+    
     st.session_state.exercise_index += 1
 
     if len(st.session_state.exercises) == st.session_state.exercise_index:
@@ -117,7 +131,8 @@ def select_weight_and_reps():
 
     with st.container(horizontal=True):
         st.button(key="session_form_button", label="Done", on_click=next_exercise, args=(exercise, set_data))
-        st.button("Cancel", on_click=nav.go_to_home)
+        # if canceling in the exercise fillout form, simply return to exercise selection
+        st.button("Cancel", on_click=nav.go_to_select_exercises, args=(st.session_state.workout_type, st.session_state.selected_date))
 
 def show_currently_selected_exercises():
 
@@ -135,9 +150,16 @@ def show_currently_selected_exercises():
 def submit_exercises():
 
     jf_session.add_training_session(st.session_state.results, st.session_state.workout_type, st.session_state.selected_date)
+
+    # after session is added, backup data can be cleared
+    jf_backup.clear_temp_data()
     
     # after session is added update which session to show details of
     # since it will most likely be this new one
+
+    # if page is refreshed session_filter will not be initialized so default it back to all
+    if "session_filter" not in st.session_state: 
+        st.session_state.session_filter = "all"
     
     most_recent_session = jf_session.get_training_sessions(1, st.session_state.session_filter)
     if len(most_recent_session)!=0:
@@ -147,4 +169,9 @@ def submit_exercises():
         st.session_state.show_details_of_session = None
 
     # go to home page after submission
+    nav.go_to_home()
+
+# in order to be able to cancel temp data must be cleared otherwise we will just return back to select exercises
+def cancel_submission():
+    jf_backup.clear_temp_data()
     nav.go_to_home()

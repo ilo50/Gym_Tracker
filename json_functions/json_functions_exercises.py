@@ -35,7 +35,3 @@ def add_exercises(new_exercises, type):
             exercises["names"].extend(new_exercises)
 
     write_exercise(data)
-
-
-
-

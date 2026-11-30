@@ -3,9 +3,10 @@ import json
 
 def upload_data_to_supabase_bucket(data, supabase_file_path, bucket_name):
     json_data = json.dumps(
-        data,
-        indent=4,
-        ensure_ascii=False
+    data,
+    indent=4,
+    ensure_ascii=False,
+    default=str, # types that cant be serialized like date, becomes str
     )
 
     supabase_client.storage.from_(bucket_name).update(
