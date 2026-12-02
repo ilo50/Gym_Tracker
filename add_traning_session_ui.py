@@ -139,6 +139,7 @@ def select_weight_and_reps():
         st.button("Cancel", on_click=nav.go_to_select_exercises, args=(st.session_state.workout_type, st.session_state.selected_date))
 
 def show_currently_selected_exercises():
+    st.divider()
 
     for exercise in st.session_state.results:
 
@@ -152,6 +153,8 @@ def show_currently_selected_exercises():
                 nav.go_to_edit_weight_and_reps(
                     exercise["exercise_name"]
                 )
+
+        st.divider()
 
 def submit_exercises():
 
