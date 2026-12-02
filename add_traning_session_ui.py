@@ -142,8 +142,6 @@ def show_currently_selected_exercises():
 
     for exercise in st.session_state.results:
 
-        st.divider()
-
         col1, col2 = st.columns([3, 1])
 
         with col1:
