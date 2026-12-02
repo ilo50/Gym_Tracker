@@ -11,8 +11,8 @@ st.set_page_config(layout="wide")
 st.markdown("""
     <style>
         hr {
-            margin-top: 0.3rem;
-            margin-bottom: 0.3rem;
+            margin-top: 0.1rem;
+            margin-bottom: 0.1rem;
         }
     </style>
 """, unsafe_allow_html=True)
