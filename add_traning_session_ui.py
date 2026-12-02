@@ -244,6 +244,14 @@ def edit_exercise():
 
         exercise["sets"] = edited_sets
 
+        # add session backup, will overwrite current backup with each new result
+        # also need to backup which current type of session is being added, and the date
+        backup_data = {"training_sessions": st.session_state.results, 
+                       "workout_type": st.session_state.workout_type,
+                       "selected_date": st.session_state.selected_date}
+                
+        jf_backup.add_temp_data(backup_data)
+
         nav.go_to_select_exercises(st.session_state.workout_type, st.session_state.selected_date)
 
         st.rerun()
