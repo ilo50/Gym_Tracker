@@ -6,18 +6,6 @@ import exercise_details_ui as ex_det
 
 st.set_page_config(layout="wide")
 
-while(1):
-    print("s")
-# CSS styling to decrease st.divider space
-st.markdown("""
-    <style>
-        hr {
-            margin-top: 0.1rem;
-            margin-bottom: 0.1rem;
-        }
-    </style>
-""", unsafe_allow_html=True)
-
 # CSS styling to remove toolbars
 st.markdown("""
     <style>
