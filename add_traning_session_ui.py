@@ -36,7 +36,17 @@ def select_exercise_type():
     if len(st.session_state.results) > 0:
         st.write("Currently selected exercises:")
         show_currently_selected_exercises() 
-        st.button("Done", on_click=submit_exercises)
+
+        # pressing submit calls confirmation dialog which sets the confirmed states
+        st.button("Submit Exercises", on_click=confirm_submission)
+
+        if "confirmed" not in st.session_state:
+            st.session_state.confirmed = False
+
+        if st.session_state.confirmed:
+            st.session_state.confirmed = False
+            submit_exercises()
+           
     
 
 def add_new_session_form():
@@ -178,6 +188,7 @@ def submit_exercises():
 
     # go to home page after submission
     nav.go_to_home()
+    st.rerun()
 
 # in order to be able to cancel temp data must be cleared otherwise we will just return back to select exercises
 def cancel_submission():
@@ -285,3 +296,17 @@ def filter_out_options():
     ]
 
     return available_exercises
+
+# confirmation for submiting session
+@st.dialog("Confirm Submission")
+def confirm_submission():
+    st.write("Are you sure you want to submit?")
+
+    if st.button("Submit", type="primary"):
+        st.session_state.confirmed = True
+        st.rerun()
+
+    if st.button("Cancel"):
+        st.rerun()
+
+
