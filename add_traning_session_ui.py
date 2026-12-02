@@ -34,6 +34,7 @@ def select_exercise_type():
 
     # if selected exercise, show currently selected
     if len(st.session_state.results) > 0:
+        st.divider()
         st.write("Currently selected exercises:")
         show_currently_selected_exercises() 
 
