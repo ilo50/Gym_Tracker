@@ -6,7 +6,18 @@ import exercise_details_ui as ex_det
 
 st.set_page_config(layout="wide")
 
-# Global CSS styling to remove toolbars
+
+# CSS styling to decrease st.divider space
+st.markdown("""
+    <style>
+        hr {
+            margin-top: 0.3rem;
+            margin-bottom: 0.3rem;
+        }
+    </style>
+""", unsafe_allow_html=True)
+
+# CSS styling to remove toolbars
 st.markdown("""
     <style>
         [data-testid="stElementToolbar"] {
