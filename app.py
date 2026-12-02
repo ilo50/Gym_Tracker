@@ -6,7 +6,8 @@ import exercise_details_ui as ex_det
 
 st.set_page_config(layout="wide")
 
-
+while(1):
+    print("s")
 # CSS styling to decrease st.divider space
 st.markdown("""
     <style>
