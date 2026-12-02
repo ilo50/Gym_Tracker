@@ -6,25 +6,29 @@ import json_functions.json_functions_add_session_backup as jf_backup
 
 import navigation as nav
 from datetime import date
-import pandas as pd
 
 def select_exercise_type():
 
     '''contains multiselect for exercises, done and cancel, and if exercises are not empty, 
     offers option to add more with "add another exercise button"
     '''
-    
-    result = jf_exercises.get_exercises_by_type(st.session_state.workout_type)
+    # if previous exercises are selected, remove option to select them again
+    if "exercises" in st.session_state: 
+        available_exercises = filter_out_options()
+    else:
+        available_exercises = jf_exercises.get_exercises_by_type(st.session_state.workout_type)
+
     exercises = st.multiselect(
     "Select exercises",
-    [*result], 
-    accept_new_options=True
+    [*available_exercises], 
+    accept_new_options=True,
+    max_selections=1
     )
-    new_exercises = [name for name in exercises if name not in result] # if new exercise is added, put in exercises.json
+    new_exercises = [name for name in exercises if name not in available_exercises] # if new exercise is added, put in exercises.json
 
 
     with st.container(horizontal=True):
-            st.button("Fill out selected exercises", on_click=nav.go_to_select_weight_and_reps, args=(exercises,new_exercises), disabled=not exercises)
+            st.button("Add selected exercises", on_click=nav.go_to_select_weight_and_reps, args=(exercises,new_exercises), disabled=not exercises)
             # canceling in the exercise selection clears existing temp data and then returns home
             st.button("Cancel", on_click=cancel_submission)
 
@@ -86,8 +90,8 @@ def select_weight_and_reps():
     st.subheader(exercise)
 
     nr_of_sets = st.number_input(
-                "Select the amount of sets for the exercise", 
-                value=3, 
+                "Amount of sets to fill out", 
+                value=1, 
                 min_value=1,
                 max_value=5,
                 placeholder="amount of sets", 
@@ -136,16 +140,18 @@ def select_weight_and_reps():
 
 def show_currently_selected_exercises():
 
-    exercise_names = [
-    exercise["exercise_name"]
-    for exercise in st.session_state.results
-    ]
+    for exercise in st.session_state.results:
 
-    st.dataframe(
-        pd.DataFrame(exercise_names, columns=["Exercise"]),
-        use_container_width=True,
-        hide_index=True
-    )
+        col1, col2 = st.columns([3, 1])
+
+        with col1:
+            st.write(exercise["exercise_name"])
+
+        with col2:
+            if st.button("Edit", key=f"edit_{exercise['exercise_name']}"):
+                nav.go_to_edit_weight_and_reps(
+                    exercise["exercise_name"]
+                )
 
 def submit_exercises():
 
@@ -175,3 +181,97 @@ def submit_exercises():
 def cancel_submission():
     jf_backup.clear_temp_data()
     nav.go_to_home()
+
+def edit_exercise():
+    name = st.session_state.edit_exercise
+    for exercise in st.session_state.results:
+        if exercise["exercise_name"] == name:
+            sets = exercise["sets"]
+            break
+
+    edited_sets = [] # empty sets, that will be filled out by previous values + any new changes
+
+    number_of_sets = st.number_input(
+        "Number of sets",
+        min_value=1,
+        max_value=20,
+        value=len(sets),
+        step=1,
+        key=f"number_of_sets_{name}"
+    )
+
+    st.caption("Edit sets")
+
+    for i in range(number_of_sets):
+
+# Use existing values if the set already exists
+        if i < len(sets):
+            default_weight = float(sets[i]["weight"])
+            default_reps = int(sets[i]["reps"])
+        else:
+            default_weight = 0.0
+            default_reps = 10
+
+        st.write(f"**Set {i+1}**")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            weight = st.number_input(
+                "Weight",
+                min_value=0.0,
+                step=0.5,
+                value=default_weight,
+                key=f"weight_{name}_{i}"
+            )
+
+        with col2:
+            reps = st.number_input(
+                "Reps",
+                min_value=1,
+                value=default_reps,
+                key=f"reps_{name}_{i}"
+            )
+
+        # any values edited or not are saved 
+        edited_sets.append({
+            "weight": weight,
+            "reps": reps
+        })
+
+    # if done exercise sets are updated which points to the same ones as in session results
+    if st.button("Done", key=f"done_{name}"):
+
+        exercise["sets"] = edited_sets
+
+        nav.go_to_select_exercises(st.session_state.workout_type, st.session_state.selected_date)
+
+        st.rerun()
+
+    if st.button("Cancel", key=f"cancel_{name}"):
+
+        nav.go_to_select_exercises(st.session_state.workout_type, st.session_state.selected_date)
+
+        st.rerun()
+
+def filter_out_options():
+
+    ''' filters out selection options based on already selected ones '''
+
+    result = jf_exercises.get_exercises_by_type(
+        st.session_state.workout_type
+    )
+
+    # Get existing exercise names
+    existing_exercises = {
+        exercise["exercise_name"]
+        for exercise in st.session_state.get("results", [])
+    }
+
+    # Filter out already selected exercises
+    available_exercises = [
+        name for name in result
+        if name not in existing_exercises
+    ]
+
+    return available_exercises

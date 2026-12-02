@@ -10,6 +10,11 @@ def go_to_select_weight_and_reps(exercises, new_exercises):
          
         jf_exercises.add_exercises(new_exercises, st.session_state.workout_type)
 
+def go_to_edit_weight_and_reps(exercise_name):
+    st.session_state.page = "edit_weight_and_reps"
+    st.session_state.edit_exercise = exercise_name
+    st.rerun()
+
 def go_to_add_new_session():
     st.session_state.page = "add_new_session_form"
 
