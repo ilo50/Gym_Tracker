@@ -9,9 +9,8 @@ from datetime import date
 
 def select_exercise_type():
 
-    '''contains multiselect for exercises, done and cancel, and if exercises are not empty, 
-    offers option to add more with "add another exercise button"
-    '''
+    st.write(f"{st.session_state.workout_type} session {st.session_state.selected_date} ")
+    
     # if previous exercises are selected, remove option to select them again
     if "exercises" in st.session_state: 
         available_exercises = filter_out_options()
