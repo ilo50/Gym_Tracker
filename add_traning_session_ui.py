@@ -148,9 +148,11 @@ def select_weight_and_reps():
         # if canceling in the exercise fillout form, simply return to exercise selection
         st.button("Cancel", on_click=nav.go_to_select_exercises, args=(st.session_state.workout_type, st.session_state.selected_date))
 
-def show_currently_selected_exercises():
+def show_currently_selected_exercises(): 
 
     for exercise in st.session_state.results:
+
+        
 
         col1, col2 = st.columns([3, 1])
 
@@ -164,7 +166,7 @@ def show_currently_selected_exercises():
                 )
 
         st.divider()
-
+  
 def submit_exercises():
 
     jf_session.add_training_session(st.session_state.results, st.session_state.workout_type, st.session_state.selected_date)
