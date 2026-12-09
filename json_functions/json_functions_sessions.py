@@ -7,8 +7,7 @@ LIVE_DATA_PATH = "data/training_sessions_live_data.json"
 # fake data path
 FAKE_DATA_PATH = "data/training_sessions_fake_data.json"
 
-# set path
-PATH = LIVE_DATA_PATH
+PATH = FAKE_DATA_PATH
 
 NAME = "workout-data"
 

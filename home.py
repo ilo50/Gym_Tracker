@@ -1,12 +1,11 @@
 import streamlit as st
 import navigation as nav
-import gym_session_overview_ui as gso
 
-import json_functions.json_functions_sessions as jfs
 import json_functions.json_functions_add_session_backup as jf_backup
 
 import add_traning_session_ui as add_se
-from ascii_art import ascii_home_page_figure as ascii_fig
+
+import supabase_utils.file_handling as sbu_fh
 
 from datetime import date
 
@@ -14,6 +13,8 @@ from datetime import date
 def home():
 
     st.title("Gym Tracker")
+
+    st.divider()
 
     # if a temporary session backup is present, restore it in results session state, then go to add_new_session.
     if jf_backup.temp_data_exists():

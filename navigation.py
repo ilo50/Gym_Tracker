@@ -20,6 +20,7 @@ def go_to_edit_weight_and_reps(exercise_name):
 
 def go_to_add_new_session():
     st.session_state.page = "add_new_session_form"
+    st.rerun()
 
 def go_to_select_exercises(workout_type, dateinput):
     st.session_state.workout_type = workout_type

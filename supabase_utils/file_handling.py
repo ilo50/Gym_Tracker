@@ -29,6 +29,3 @@ def download_data_from_supabase_bucket(bucket_file_name, bucket_name):
     
     except Exception as e:
         print(f"Download failed: {e}")
-
-    
-
