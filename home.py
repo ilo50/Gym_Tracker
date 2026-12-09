@@ -38,12 +38,11 @@ def home():
         border: 1px solid #374151;
         border-radius: 8px;
     }
-
+    [data-testid="stCode"],
     [data-testid="stCode"] pre,
     [data-testid="stCode"] code {
-        background-color: #111827 !important;
-        color: #ffffff !important;
-    }
+    background-color: transparent !important;
+    color: white !important;
     </style>
     """, unsafe_allow_html=True)
 
