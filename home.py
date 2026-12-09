@@ -12,8 +12,35 @@ from datetime import date
 
 
 def home():
-    with st.container(width="content"):
-        st.code(ascii_fig, language=None, width="content")
+    st.markdown("""
+    <style>
+    /* Hide copy button and toolbar */
+    [data-testid="stCodeCopyButton"],
+    [data-testid="stElementToolbar"] {
+        display: none !important;
+    }
+
+    /* Remove scrolling */
+    [data-testid="stCode"] pre {
+        overflow: hidden !important;
+        white-space: pre !important;
+    }
+
+    /* Compact appearance */
+    [data-testid="stCode"] pre,
+    [data-testid="stCode"] code {
+        font-size: 10px !important;
+        line-height: 10px !important;
+        font-family: monospace !important;
+    }
+
+    [data-testid="stCode"] {
+        overflow: hidden !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+    st.code(ascii_fig, language=None)
 
     # if a temporary session backup is present, restore it in results session state, then go to add_new_session.
     if jf_backup.temp_data_exists():
