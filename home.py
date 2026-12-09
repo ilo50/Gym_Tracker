@@ -12,6 +12,8 @@ from datetime import date
 
 
 def home():
+
+    st.title("Gym Tracker")
     st.markdown("""
     <style>
     /* Hide code block copy buttons */
@@ -67,7 +69,7 @@ def home():
         # only already filled out exercises can be seen
         add_se.select_exercise_type()
         return # exit this function
-    with st.container(horizontal=True, vertical_alignment="center"):
+    with st.container(horizontal=True, vertical_alignment="distribute"):
         st.button("Dashboard", on_click=nav.go_to_session_page) 
         st.button("Add new session", on_click=nav.go_to_add_new_session) 
          
