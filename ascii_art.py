@@ -1,5 +1,5 @@
-Bradley_unicorn = (
-r"""                                                       
+ascii_home_page_figure=(
+r"""                                                    
                       . . . .
                       ,`,`,`,`,
 . . . .               `\`\`\`\;
