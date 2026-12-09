@@ -9,8 +9,9 @@ import add_traning_session_ui as add_se
 
 from datetime import date
 
-def home():
 
+def home():
+    
     # if a temporary session backup is present, restore it in results session state, then go to add_new_session.
     if jf_backup.temp_data_exists():
 

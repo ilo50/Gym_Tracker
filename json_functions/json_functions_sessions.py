@@ -1,4 +1,5 @@
 import supabase_utils.file_handling as sb_fh
+import streamlit as st
 
 # live path
 LIVE_DATA_PATH = "data/training_sessions_live_data.json"
@@ -7,18 +8,24 @@ LIVE_DATA_PATH = "data/training_sessions_live_data.json"
 FAKE_DATA_PATH = "data/training_sessions_fake_data.json"
 
 # set path
-PATH = LIVE_DATA_PATH
+PATH = FAKE_DATA_PATH
 
 NAME = "workout-data"
 
 def load_training_session():
-    '''wrapper for the file download in supabase utils'''
-    return sb_fh.download_data_from_supabase_bucket(PATH, NAME)
 
+    '''return sessions saved in st state, if empty download and save in state'''
+
+    if "all_session_data" not in st.session_state:
+        
+        st.session_state.all_session_data = sb_fh.download_data_from_supabase_bucket(PATH, NAME)
+        
+    return st.session_state.all_session_data
+        
 def write_training_session(data):
     '''wrapper for the file upload in supabase utils'''
     sb_fh.upload_data_to_supabase_bucket(data, PATH, NAME)
-    
+    st.session_state.all_session_data = data # update the changes directly to st state
 
 def add_training_session(sets_data, type, dateinput):
 
