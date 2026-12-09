@@ -14,28 +14,24 @@ from datetime import date
 def home():
     st.markdown("""
     <style>
-    /* Hide copy button and toolbar */
+    /* Hide code block copy buttons */
+    [data-testid="stCode"] button,
     [data-testid="stCodeCopyButton"],
+    button[aria-label="Copy to clipboard"],
+    button[title="Copy to clipboard"] {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* Hide element toolbar */
     [data-testid="stElementToolbar"] {
         display: none !important;
     }
 
-    /* Remove scrolling */
+    /* Static code display */
     [data-testid="stCode"] pre {
         overflow: hidden !important;
         white-space: pre !important;
-    }
-
-    /* Compact appearance */
-    [data-testid="stCode"] pre,
-    [data-testid="stCode"] code {
-        font-size: 10px !important;
-        line-height: 10px !important;
-        font-family: monospace !important;
-    }
-
-    [data-testid="stCode"] {
-        overflow: hidden !important;
     }
     </style>
     """, unsafe_allow_html=True)
