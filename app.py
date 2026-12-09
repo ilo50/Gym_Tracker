@@ -1,8 +1,9 @@
 import streamlit as st
 
 import add_traning_session_ui as add_session
-import home_ui as home
+import home
 import exercise_details_ui as ex_det
+import session_page as sp
 
 st.set_page_config(layout="wide")
 
@@ -26,6 +27,7 @@ PAGES = {
     "select_weight_and_reps": add_session.select_weight_and_reps,
     "exercise_details": ex_det.exercise_details,
     "edit_weight_and_reps": add_session.edit_exercise,
+    "session_page": sp.session_page,
 }
 
 PAGES[st.session_state.page]()

@@ -1,6 +1,9 @@
 import streamlit as st
 import json_functions.json_functions_exercises as jf_exercises
 
+def go_to_session_page():
+    st.session_state.page = "session_page"
+
 def go_to_select_weight_and_reps(exercises, new_exercises):
     st.session_state.exercises = exercises
     st.session_state.exercise_index = 0
