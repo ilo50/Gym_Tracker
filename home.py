@@ -41,8 +41,10 @@ def home():
     [data-testid="stCode"],
     [data-testid="stCode"] pre,
     [data-testid="stCode"] code {
-    background-color: transparent !important;
-    color: white !important;
+    background: transparent !important;
+    color: black !important;
+    border: none !important;
+}
     </style>
     """, unsafe_allow_html=True)
 
