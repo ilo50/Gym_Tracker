@@ -33,6 +33,17 @@ def home():
         overflow: hidden !important;
         white-space: pre !important;
     }
+    [data-testid="stCode"] {
+        background-color: #111827 !important;
+        border: 1px solid #374151;
+        border-radius: 8px;
+    }
+
+    [data-testid="stCode"] pre,
+    [data-testid="stCode"] code {
+        background-color: #111827 !important;
+        color: #ffffff !important;
+    }
     </style>
     """, unsafe_allow_html=True)
 
