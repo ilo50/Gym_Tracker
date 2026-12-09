@@ -13,7 +13,7 @@ from datetime import date
 
 def home():
 
-    st.code(ascii_fig, language=None)
+    st.code(ascii_fig, language=None, width="content")
 
     # if a temporary session backup is present, restore it in results session state, then go to add_new_session.
     if jf_backup.temp_data_exists():
