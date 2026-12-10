@@ -35,10 +35,10 @@ def home():
 
 
         
-        st.image("media/gifs/Home_page_gif.gif")
-    
-        with st.container(horizontal=True, vertical_alignment="center"):
-            st.button("Dashboard", on_click=nav.go_to_session_page)
-            st.button("Add new session", on_click=nav.go_to_add_new_session)
+        st.image("media/gifs/Home_page_gif.gif", width="stretch")
+
+    with st.container(horizontal=True, horizontal_alignment="distribute"):
+        st.button("Dashboard", on_click=nav.go_to_session_page)
+        st.button("Add new session", on_click=nav.go_to_add_new_session)
             
       
