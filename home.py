@@ -37,8 +37,10 @@ def home():
         
         st.image("media/gifs/Home_page_gif.gif")
     
-        with st.container(horizontal=True, vertical_alignment="distribute"):
+        col1, col2 = st.columns([1,1])
+        with col1:
             st.button("Dashboard", on_click=nav.go_to_session_page) 
+        with col2:
             st.button("Add new session", on_click=nav.go_to_add_new_session) 
             
       
