@@ -9,7 +9,7 @@ from datetime import date
 
 def select_exercise_type():
 
-    st.subheader(f"{st.session_state.workout_type} session {st.session_state.selected_date}")
+    st.subheader(f"{st.session_state.workout_type.capitalize()} session {st.session_state.selected_date}")
     
     # if previous exercises are selected, remove option to select them again
     

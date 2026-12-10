@@ -32,8 +32,10 @@ def home():
     # no session under editing normal homepage
     else:
         st.title("Gym Tracker")
+
+
         
-        st.divider()
+        st.image("media/gifs/Home_page_gif.gif")
     
         with st.container(horizontal=True, vertical_alignment="distribute"):
             st.button("Dashboard", on_click=nav.go_to_session_page) 
