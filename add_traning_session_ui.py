@@ -29,11 +29,11 @@ def select_exercise_type():
             # canceling in the exercise selection clears existing temp data and then returns home
             st.button("Cancel", on_click=confirm_cancel)
 
-            if "confirmed" not in st.session_state:
-                st.session_state.confirmed = False
+            if "confirmed_cancel" not in st.session_state:
+                st.session_state.confirmed_cancel = False
             
-            if st.session_state.confirmed:
-                st.session_state.confirmed = False
+            if st.session_state.confirmed_cancel:
+                st.session_state.confirmed_cancel = False
                 cancel_submission()
 
 
@@ -46,11 +46,11 @@ def select_exercise_type():
         # pressing submit calls confirmation dialog which sets the confirmed states
         st.button("Submit Exercises", on_click=confirm_submission)
 
-        if "confirmed" not in st.session_state:
-            st.session_state.confirmed = False
+        if "confirmed_submit" not in st.session_state:
+            st.session_state.confirmed_submit = False
 
-        if st.session_state.confirmed:
-            st.session_state.confirmed = False
+        if st.session_state.confirmed_submit:
+            st.session_state.confirmed_submit = False
             submit_exercises()
            
 
@@ -181,6 +181,7 @@ def submit_exercises():
 def cancel_submission():
     jf_backup.clear_temp_data()
     nav.go_to_home()
+    st.rerun()
 
 def edit_exercise():
     name = st.session_state.edit_exercise
@@ -292,7 +293,7 @@ def confirm_submission():
     st.write("Are you sure you want to submit?")
 
     if st.button("Submit", type="primary"):
-        st.session_state.confirmed = True
+        st.session_state.confirmed_submit = True
         st.rerun()
 
     if st.button("Cancel"):
@@ -304,7 +305,7 @@ def confirm_cancel():
     st.write("Are you sure you want to remove session?")
 
     if st.button("Submit", type="primary"):
-        st.session_state.confirmed = True
+        st.session_state.confirmed_cancel = True
         st.rerun()
 
     if st.button("Cancel"):
