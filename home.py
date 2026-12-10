@@ -10,10 +10,6 @@ from datetime import date
 
 def home():
 
-    st.title("Gym Tracker")
-
-    st.divider()
-
     # if a temporary session backup is present, restore it in results session state, then go to add_new_session.
     if jf_backup.temp_data_exists():
 
@@ -29,10 +25,18 @@ def home():
         # go straight back to the menu to select more exercises or confirm 
         # the already selected exercises in session_state is not saved, 
         # only already filled out exercises can be seen
-        add_se.select_exercise_type()
-        return # exit this function
-    with st.container(horizontal=True, vertical_alignment="distribute"):
-        st.button("Dashboard", on_click=nav.go_to_session_page) 
-        st.button("Add new session", on_click=nav.go_to_add_new_session) 
-         
+        nav.go_to_select_exercises(workout_type, selected_date)
+
+        st.rerun()
+
+    # no session under editing normal homepage
+    else:
+        st.title("Gym Tracker")
+        
+        st.divider()
+    
+        with st.container(horizontal=True, vertical_alignment="distribute"):
+            st.button("Dashboard", on_click=nav.go_to_session_page) 
+            st.button("Add new session", on_click=nav.go_to_add_new_session) 
+            
       
