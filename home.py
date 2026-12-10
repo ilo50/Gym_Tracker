@@ -33,7 +33,19 @@ def home():
     else:
         st.title("Gym Tracker")
 
+        st.markdown("""
+        <style>
+        @media (max-width: 600px) {
+            /* Mobile layout */
+        }
 
+        @media (min-width: 601px) {
+            [data-testid="stImage"] img {
+            max-height: 300px;
+        }
+        }
+        </style>
+        """, unsafe_allow_html=True)
         
         st.image("media/gifs/Home_page_gif.gif", width="stretch")
 
