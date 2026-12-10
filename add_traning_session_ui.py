@@ -27,7 +27,15 @@ def select_exercise_type():
     with st.container(horizontal=True):
             st.button("Add selected exercises", on_click=add_exercises_to_session, args=(exercises,new_exercises), disabled=not exercises)
             # canceling in the exercise selection clears existing temp data and then returns home
-            st.button("Cancel", on_click=cancel_submission)
+            st.button("Cancel", on_click=confirm_cancel)
+
+            if "confirmed" not in st.session_state:
+                st.session_state.confirmed = False
+            
+            if st.session_state.confirmed:
+                st.session_state.confirmed = False
+                cancel_submission()
+
 
     # if selected exercise, show currently selected
     if len(st.session_state.results) > 0:
@@ -282,6 +290,18 @@ def filter_out_options():
 @st.dialog("Confirm Submission")
 def confirm_submission():
     st.write("Are you sure you want to submit?")
+
+    if st.button("Submit", type="primary"):
+        st.session_state.confirmed = True
+        st.rerun()
+
+    if st.button("Cancel"):
+        st.rerun()
+
+# confirmation for submiting session
+@st.dialog("Confirm Cancel")
+def confirm_cancel():
+    st.write("Are you sure you want to remove session?")
 
     if st.button("Submit", type="primary"):
         st.session_state.confirmed = True
