@@ -5,8 +5,6 @@ import json_functions.json_functions_add_session_backup as jf_backup
 
 import add_traning_session_ui as add_se
 
-import supabase_utils.file_handling as sbu_fh
-
 from datetime import date
 
 
