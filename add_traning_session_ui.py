@@ -231,9 +231,7 @@ def edit_exercise():
             "reps": reps
         })
 
-    col1 , col2 = st.columns(2)
-
-    with col1:
+    with st.container(horizontal=True, vertical_alignment="center"):
         # if done exercise sets are updated which points to the same ones as in session results
         if st.button("Done", key=f"done_{name}"):
 
@@ -251,7 +249,7 @@ def edit_exercise():
 
             st.rerun()
 
-    with col2:
+    
         if st.button("Cancel", key=f"cancel_{name}"):
 
             nav.go_to_select_exercises(st.session_state.workout_type, st.session_state.selected_date)
