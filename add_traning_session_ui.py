@@ -9,7 +9,7 @@ from datetime import date
 
 def select_exercise_type():
 
-    st.subheader(f"Currently editing {st.session_state.workout_type} session {st.session_state.selected_date} ")
+    st.subheader(f"{st.session_state.workout_type} session {st.session_state.selected_date}")
     
     # if previous exercises are selected, remove option to select them again
     
@@ -32,7 +32,7 @@ def select_exercise_type():
     # if selected exercise, show currently selected
     if len(st.session_state.results) > 0:
         
-        st.subheader("Currently selected exercises:")
+        st.subheader("Current exercises:")
         show_currently_selected_exercises() 
 
         # pressing submit calls confirmation dialog which sets the confirmed states
@@ -127,24 +127,20 @@ def show_currently_selected_exercises():
 
     for exercise in st.session_state.results:
 
-        col1, col2, col3 = st.columns([1,1,1])
+        col1, col2 = st.columns([1,1])
 
         with col1:
-            st.write(exercise["exercise_name"])
+            l = len(exercise["sets"])
+            if l == 1: 
+                st.write(f"{exercise["exercise_name"]}, 1 set")
+            else:
+                st.write(f"{exercise["exercise_name"]}, {l} sets")
 
         with col2:
             if st.button("Edit", key=f"edit_{exercise['exercise_name']}"):
                 nav.go_to_edit_weight_and_reps(
                     exercise["exercise_name"]
                 )
-
-        with col3:
-            l = len(exercise["sets"])
-            if (l == 1):
-                st.write("Contains 1 set")
-            else:
-                st.write(f"Contains {l} sets")
-                
 
         st.divider()
   
